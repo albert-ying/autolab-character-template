@@ -2,28 +2,42 @@
 
 Use this template to create a character for the [Autonomous Lab](https://autolab.kejunying.com) marketplace.
 
+## Structure
+
+```
+your-character/
+├── character.yaml          # Persona: role, expertise, personality
+├── README.md
+└── skills/                 # Cursor-compatible skill bundles
+    ├── skill-one/
+    │   └── SKILL.md        # Skill instructions (markdown)
+    ├── skill-two/
+    │   ├── SKILL.md
+    │   └── scripts/        # Optional helper scripts
+    │       └── analyze.py
+    └── ...
+```
+
+Each skill folder follows the exact same format as Cursor skills. The `SKILL.md` file uses YAML frontmatter + markdown, and gets read by the AI agent when that skill is relevant.
+
 ## Quick start
 
-1. Click **Use this template** above to create your own repo
-2. Edit `character.yaml` with your character's persona, skills, and personality
-3. Submit your repo URL via [issue](https://github.com/albert-ying/autonomous-lab/issues/new?title=New+Character)
+1. Click **Use this template** to create your own repo
+2. Edit `character.yaml` with your persona
+3. Add skills under `skills/` — one folder per skill, each with a `SKILL.md`
+4. Submit your repo via [issue](https://github.com/albert-ying/autonomous-lab/issues/new?title=New+Character)
 
-## Fields
+## Install a character
 
-| Field | Description |
-|-------|-------------|
-| `name` | Display name (e.g. "Dr. Maria Chen") |
-| `role` | `pi`, `trainee`, or `collaborator` |
-| `avatar` | Sprite key for the game UI |
-| `title` | Professional title |
-| `expertise` | Areas of expertise |
-| `goal` | What this character aims to achieve in a session |
-| `skills` | List of Cursor SKILL.md names the character can use |
-| `personality` | Behavioral traits that shape how the AI acts |
+```bash
+# Clone into your project
+git clone https://github.com/YOUR_USER/YOUR_CHAR .autolab/characters/your-char
 
-## Available avatars
+# Or just download the YAML
+curl -O https://raw.githubusercontent.com/YOUR_USER/YOUR_CHAR/master/character.yaml
+```
 
-`reviewer`, `bioethicist`, `science_writer`, `grant_reviewer`, `immunologist`, `oncologist`, `neuroscientist`, `geneticist`, `cell_biologist`, `microbiologist`, `pathologist`, `pharmacologist`, `structural_bio`, `systems_biologist`, `epidemiologist`, `statistician`, `bioinformatician`, `data_scientist`, `ml_engineer`, `comp_biologist`, `clinician`, `radiologist`, `surgeon`, `chemist`, `physicist`, `engineer`, `psychologist`, `ecologist`, `generic`
+The `skills/` folder is automatically discovered by the agent when the character is active.
 
 ## License
 

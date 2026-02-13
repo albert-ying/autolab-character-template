@@ -1,8 +1,9 @@
 # Autonomous Lab — Character Template
 # Docs: https://autolab.kejunying.com
 #
-# Fill in the fields below, push to your GitHub repo,
-# then submit it to the marketplace.
+# Each character is a self-contained skill bundle.
+# The skills/ folder contains Cursor-compatible SKILL.md files
+# that define what this character can do.
 
 name: Dr. Your Name
 role: pi                    # pi | trainee | collaborator
@@ -11,10 +12,8 @@ title: Your Professional Title
 expertise: your domain expertise
 goal: what this character aims to achieve
 
-skills:                     # Cursor SKILL.md names
-  - scanpy
-  - scientific-writing
-  - statistical-analysis
+skills:                     # folder names under skills/
+  - example-skill
 
 personality:
   - "Trait: one-line description of this behavioral tendency"
